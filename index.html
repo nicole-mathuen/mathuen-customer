@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <link rel="canonical" href="https://mathuenrd.com/customer" />
+    <meta name="description" content="Mathuen Customer — compra, renta de carros, estadía, envíos y ayuda para tu negocio en mathuenrd.com" />
+    <meta property="og:title" content="Mathuen Customer" />
+    <meta property="og:description" content="Cuéntanos qué buscas y te atendemos por WhatsApp. Mathuen — mathuenrd.com" />
+    <meta property="og:url" content="https://mathuenrd.com/customer" />
+    <meta property="og:site_name" content="Mathuen" />
+    <title>Mathuen Customer</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #f2f5f3;
+        --surface: #ffffff;
+        --surface-press: #e7f5ee;
+        --ink: #12211a;
+        --ink-soft: #5a6b62;
+        --line: #dce5df;
+        --accent: #0e9f6e;
+        --accent-strong: #0b7a55;
+        --accent-ink: #ffffff;
+        --wa: #1faa55;
+        --wa-strong: #178a44;
+        --shadow: 0 2px 10px rgba(18, 33, 26, .07), 0 10px 30px rgba(18, 33, 26, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1512;
+          --surface: #182420;
+          --surface-press: #1d3329;
+          --ink: #eef5f1;
+          --ink-soft: #9db3a7;
+          --line: #2a3d34;
+          --accent: #2fbf8f;
+          --accent-strong: #2fbf8f;
+          --accent-ink: #08130e;
+          --wa: #25c05e;
+          --wa-strong: #2bd06a;
+          --shadow: 0 2px 10px rgba(0,0,0,.35), 0 10px 30px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+      }
+      .wrap {
+        width: 100%;
+        max-width: 560px;
+        margin: 0 auto;
+        padding: 20px 18px 28px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Progress */
+      .topbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 44px;
+      }
+      .back-btn {
+        appearance: none;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        width: 44px; height: 44px;
+        border-radius: 50%;
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+      }
+      .back-btn.show { display: flex; }
+      .back-btn:active { background: var(--surface-press); }
+      .progress {
+        flex: 1;
+        height: 8px;
+        border-radius: 99px;
+        background: var(--line);
+        overflow: hidden;
+      }
+      .progress > i {
+        display: block;
+        height: 100%;
+        width: 0%;
+        border-radius: 99px;
+        background: var(--accent);
+        transition: width .35s ease;
+      }
+      .step-count {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink-soft);
+        min-width: 34px;
+        text-align: right;
+      }
+
+      /* Screens */
+      .screen {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 18px 0 8px;
+      }
+      .screen.enter { animation: slideIn .28s ease both; }
+      .screen.enter-back { animation: slideBack .28s ease both; }
+      @keyframes slideIn { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: none; } }
+      @keyframes slideBack { from { opacity: 0; transform: translateX(-26px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) {
+        .screen.enter, .screen.enter-back { animation: none; }
+        .progress > i { transition: none; }
+      }
+
+      .brandbar {
+        text-align: center;
+        padding: 2px 0 0;
+      }
+      .brandbar .brand-name {
+        font-size: 15px;
+        font-weight: 900;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+      .brandbar .brand-domain {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--accent-strong);
+        margin-top: 2px;
+      }
+      .site-footer {
+        text-align: center;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink-soft);
+        padding: 4px 0 2px;
+      }
+      .site-footer a { color: var(--accent-strong); text-decoration: none; font-weight: 800; }
+      .intro-emoji { font-size: 64px; text-align: center; line-height: 1.1; }
+      .intro-brand {
+        text-align: center;
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        color: var(--accent-strong);
+        margin-top: 10px;
+      }
+      .intro-sub {
+        text-align: center;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--ink-soft);
+        line-height: 1.45;
+        margin: -14px 0 24px;
+      }
+      h1 {
+        font-size: clamp(30px, 7.5vw, 40px);
+        line-height: 1.12;
+        margin: 14px 0 26px;
+        text-align: center;
+        letter-spacing: -.01em;
+      }
+      h2.question {
+        font-size: clamp(27px, 7vw, 34px);
+        line-height: 1.15;
+        margin: 0 0 22px;
+        letter-spacing: -.01em;
+      }
+
+      .options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .options.single { grid-template-columns: 1fr; }
+      .opt {
+        appearance: none;
+        border: 2px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: 20px;
+        padding: 20px 12px 16px;
+        min-height: 118px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        cursor: pointer;
+        box-shadow: var(--shadow);
+        font-family: inherit;
+        text-align: center;
+        transition: transform .08s ease, border-color .12s ease, background .12s ease;
+      }
+      .opt .emoji { font-size: 42px; line-height: 1; }
+      .opt .label { font-size: 17px; font-weight: 700; line-height: 1.2; }
+      .opt:active { transform: scale(.97); }
+      .opt.picked {
+        border-color: var(--accent);
+        background: var(--surface-press);
+      }
+      .options.single .opt {
+        flex-direction: row;
+        justify-content: flex-start;
+        min-height: 76px;
+        padding: 14px 18px;
+        gap: 14px;
+        text-align: left;
+      }
+      .options.single .opt .emoji { font-size: 34px; }
+
+      .big-btn {
+        appearance: none;
+        border: none;
+        width: 100%;
+        min-height: 62px;
+        border-radius: 18px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-family: inherit;
+        font-size: 20px;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow: var(--shadow);
+      }
+      .big-btn:active { background: var(--accent-strong); }
+      .store-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        min-height: 56px;
+        margin-top: 12px;
+        border-radius: 18px;
+        border: 2px solid var(--accent);
+        background: var(--surface);
+        color: var(--accent-strong);
+        font-size: 18px;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow: var(--shadow);
+      }
+      .store-btn:active { background: var(--surface-press); }
+      a.opt { text-decoration: none; }
+      .opt .go {
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .02em;
+        color: var(--accent-strong);
+        background: var(--surface-press);
+        border: 1px solid var(--line);
+        padding: 5px 10px;
+        border-radius: 99px;
+        line-height: 1;
+      }
+      .section-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        min-height: 56px;
+        margin-top: 14px;
+        border-radius: 16px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-size: 17px;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow: var(--shadow);
+      }
+      .section-btn:active { background: var(--accent-strong); }
+      .help-btn {
+        display: block;
+        width: 100%;
+        margin-top: 12px;
+        appearance: none;
+        border: none;
+        background: none;
+        color: var(--ink-soft);
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        padding: 12px 16px;
+        min-height: 48px;
+      }
+      .opt .price {
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--accent-strong);
+        line-height: 1;
+      }
+
+      /* Booking / calendar screens */
+      .date-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 380px) { .date-grid { grid-template-columns: 1fr; } }
+      .date-field {
+        background: var(--surface);
+        border: 2px solid var(--line);
+        border-radius: 20px;
+        padding: 16px 14px 12px;
+        box-shadow: var(--shadow);
+      }
+      .date-field label {
+        display: block;
+        font-size: 15px;
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+      .date-field input[type="date"] {
+        width: 100%;
+        min-height: 52px;
+        font-family: inherit;
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--ink);
+        background: var(--surface-press);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 8px 10px;
+      }
+      .nights-line {
+        text-align: center;
+        font-size: 17px;
+        font-weight: 800;
+        color: var(--accent-strong);
+        min-height: 24px;
+        margin-top: 12px;
+      }
+      .book-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 68px;
+        margin-top: 16px;
+        border-radius: 18px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-size: 20px;
+        font-weight: 800;
+        text-decoration: none;
+        text-align: center;
+        box-shadow: var(--shadow);
+        padding: 10px 14px;
+      }
+      .book-btn:active { background: var(--accent-strong); }
+      .continue-btn { margin-top: 12px; }
+      .pay-note {
+        text-align: center;
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--ink-soft);
+        line-height: 1.45;
+        margin-top: 10px;
+      }
+
+      /* Result */
+      .result-emoji { font-size: 72px; text-align: center; line-height: 1.1; }
+      .result-title {
+        text-align: center;
+        font-size: clamp(28px, 7vw, 36px);
+        margin: 12px 0 4px;
+      }
+      .summary-line {
+        text-align: center;
+        font-size: 19px;
+        font-weight: 700;
+        color: var(--ink);
+        background: var(--surface);
+        border: 2px solid var(--line);
+        border-radius: 16px;
+        padding: 16px 14px;
+        margin: 18px 0 22px;
+        line-height: 1.45;
+      }
+      .wa-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 68px;
+        border-radius: 18px;
+        background: var(--wa);
+        color: #fff;
+        font-size: 21px;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow: var(--shadow);
+      }
+      .wa-btn:active { background: var(--wa-strong); }
+      .wa-btn .wa-ico { font-size: 28px; line-height: 1; }
+      .restart {
+        display: block;
+        margin: 14px auto 0;
+        appearance: none;
+        border: none;
+        background: none;
+        color: var(--ink-soft);
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 12px 20px;
+        min-height: 44px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="brandbar" aria-label="Mathuen Customer">
+        <div class="brand-name">Mathuen Customer</div>
+        <div class="brand-domain">mathuenrd.com/customer</div>
+      </div>
+      <div class="topbar">
+        <button class="back-btn" id="backBtn" type="button" aria-label="Atrás">←</button>
+        <div class="progress" aria-hidden="true"><i id="progressFill"></i></div>
+        <div class="step-count" id="stepCount"></div>
+      </div>
+      <div class="screen" id="screen"></div>
+      <div class="site-footer">Mathuen Customer · <a href="https://mathuenrd.com" target="_blank" rel="noopener">mathuenrd.com</a></div>
+    </div>
+
+    <script>
+      var WA_NUMBER = "19786316541";
+      var STORE = "https://mathuenrd.com";
+
+      /* Each step: id, question, layout ("grid" | "list"), options.
+         Option: emoji, label (2-4 words), next (step id or "when"),
+         and "need"/"detail" values used to build the final summary. */
+      var STEPS = {
+        start: {
+          question: "¿Qué buscas hoy?",
+          layout: "grid",
+          options: [
+            { emoji: "🛍️", label: "Comprar productos", need: "Comprar productos", next: "comprar_tipo" },
+            { emoji: "🚗", label: "Rentar un carro", need: "Rentar un carro", next: "carro_dias" },
+            { emoji: "🏠", label: "Estadía en RD", need: "Estadía en RD", next: "hospedaje_paquete" },
+            { emoji: "📦", label: "Enviar paquetes", need: "Enviar paquetes", next: "paquete_destino" },
+            { emoji: "📱", label: "Ayudar mi negocio", need: "Ayuda para mi negocio", next: "negocio_tipo" },
+            { emoji: "💬", label: "Otra cosa", need: "Otra cosa", next: "when" }
+          ]
+        },
+        comprar_tipo: {
+          question: "¿Qué quieres comprar?",
+          layout: "grid",
+          helpNext: "where",
+          helpLabel: "¿No lo encuentras? Pedir ayuda →",
+          options: [
+            { emoji: "🍞", label: "Comida y dulces", detail: "Comida y dulces", url: STORE + "/?categoria=comida-y-dulces" },
+            { emoji: "🛋️", label: "Cosas del hogar", detail: "Cosas del hogar", url: STORE + "/?categoria=hogar" },
+            { emoji: "💄", label: "Belleza y cuidado", detail: "Belleza y cuidado", url: STORE + "/?categoria=belleza-y-cuidado" },
+            { emoji: "👶", label: "Bebés y niños", detail: "Bebés y niños", url: STORE + "/?categoria=bebes-y-ninos" }
+          ]
+        },
+        carro_dias: {
+          question: "¿Por cuántos días?",
+          layout: "grid",
+          sectionUrl: STORE + "/?categoria=rentas",
+          sectionLabel: "🚗 Ver carros y rentas en la tienda ↗",
+          options: [
+            { emoji: "1️⃣", label: "1 a 2 días", detail: "1 a 2 días", next: "carro_vehiculo" },
+            { emoji: "3️⃣", label: "3 a 5 días", detail: "3 a 5 días", next: "carro_vehiculo" },
+            { emoji: "🗓️", label: "Una semana +", detail: "Una semana o más", next: "carro_vehiculo" },
+            { emoji: "🤷", label: "No sé aún", detail: "No sé aún", next: "carro_vehiculo" }
+          ]
+        },
+        carro_vehiculo: {
+          question: "¿Qué vehículo quieres?",
+          layout: "grid",
+          sectionUrl: STORE + "/?categoria=rentas",
+          sectionLabel: "🚗 Ver carros y rentas en la tienda ↗",
+          options: [
+            { emoji: "🚙", label: "Hyundai Tucson", detail: "Vehículo: Hyundai Tucson", next: "carro_fechas" },
+            { emoji: "🚗", label: "Kia", detail: "Vehículo: Kia", next: "carro_fechas" },
+            { emoji: "🔑", label: "El que haya", detail: "Vehículo: el que esté disponible", next: "carro_fechas" },
+            { emoji: "🤷", label: "No sé aún", detail: "Vehículo: por confirmar con Mathuen", next: "carro_fechas" }
+          ]
+        },
+        carro_fechas: {
+          type: "dates",
+          question: "📅 Elige tus fechas",
+          fromLabel: "🚗 Recogida",
+          toLabel: "🏁 Devolución",
+          countWord: "días",
+          detailPrefix: "Renta: ",
+          note: "💳 Pagas directo con Mathuen. Confirmamos tu vehículo contigo por WhatsApp y, al confirmarse tu pago, cerramos tus fechas en Take App automáticamente para que nadie más reserve ese carro esos días.",
+          next: "result"
+        },
+        hospedaje_paquete: {
+          question: "Elige tu paquete 🎁",
+          layout: "grid",
+          sectionUrl: STORE + "/?categoria=paquetes",
+          sectionLabel: "🎁 Ver paquetes en la tienda ↗",
+          options: [
+            { emoji: "🌙", label: "3 noches", price: "US$269", detail: "Paquete 3 noches US$269", next: "hospedaje_fechas" },
+            { emoji: "🌙", label: "5 noches", price: "US$409", detail: "Paquete 5 noches US$409", next: "hospedaje_fechas" },
+            { emoji: "🌙", label: "7 noches", price: "US$529", detail: "Paquete 7 noches US$529", next: "hospedaje_fechas" },
+            { emoji: "🏠", label: "Solo estadía", detail: "Solo estadía", next: "hospedaje_fechas" }
+          ]
+        },
+        hospedaje_fechas: {
+          type: "dates",
+          question: "📅 Elige tus fechas",
+          fromLabel: "🛬 Llegada",
+          toLabel: "🛫 Salida",
+          countWord: "noches",
+          detailPrefix: "Estadía: ",
+          note: "💳 Pagas directo con Mathuen, sin cargos de Airbnb. Al confirmar tu pago, bloqueamos tus días.",
+          next: "result"
+        },
+        paquete_destino: {
+          question: "¿A dónde va?",
+          layout: "grid",
+          sectionUrl: STORE + "/?categoria=mathuen-pack",
+          sectionLabel: "📦 Ver Mathuen Pack en la tienda ↗",
+          options: [
+            { emoji: "🇩🇴", label: "Rep. Dominicana", detail: "Para Rep. Dominicana", next: "paquete_tipo" },
+            { emoji: "🇺🇸", label: "Estados Unidos", detail: "Para Estados Unidos", next: "paquete_tipo" },
+            { emoji: "🇵🇷", label: "Puerto Rico", detail: "Para Puerto Rico", next: "paquete_tipo" }
+          ]
+        },
+        paquete_tipo: {
+          question: "¿Qué vas a enviar?",
+          layout: "grid",
+          sectionUrl: STORE + "/?categoria=mathuen-pack",
+          sectionLabel: "📦 Ver opciones de envío ↗",
+          options: [
+            { emoji: "👕", label: "Ropa", detail: "Ropa", next: "when" },
+            { emoji: "🍫", label: "Comida", detail: "Comida", next: "when" },
+            { emoji: "📱", label: "Electrónicos", detail: "Electrónicos", next: "when" },
+            { emoji: "🧳", label: "De todo un poco", detail: "De todo un poco", next: "when" }
+          ]
+        },
+        negocio_tipo: {
+          question: "¿Qué necesitas?",
+          layout: "grid",
+          options: [
+            { emoji: "🎬", label: "Videos", detail: "Videos", next: "when" },
+            { emoji: "📲", label: "Redes sociales", detail: "Redes sociales", next: "when" },
+            { emoji: "🤖", label: "Recepcionista AI", detail: "Recepcionista AI", next: "when" },
+            { emoji: "🛒", label: "Tienda online", detail: "Tienda online", url: STORE }
+          ]
+        },
+        where: {
+          question: "¿Dónde estás?",
+          layout: "grid",
+          options: [
+            { emoji: "🇺🇸", label: "Estados Unidos", detail: "Estoy en EE. UU.", next: "when" },
+            { emoji: "🇩🇴", label: "Rep. Dominicana", detail: "Estoy en RD", next: "when" },
+            { emoji: "🇵🇷", label: "Puerto Rico", detail: "Estoy en Puerto Rico", next: "when" },
+            { emoji: "🌎", label: "Otro lugar", detail: "Otro lugar", next: "when" }
+          ]
+        },
+        when: {
+          question: "¿Para cuándo?",
+          layout: "grid",
+          options: [
+            { emoji: "⚡", label: "Hoy mismo", detail: "Hoy mismo", next: "result" },
+            { emoji: "📅", label: "Esta semana", detail: "Esta semana", next: "result" },
+            { emoji: "🗓️", label: "Este mes", detail: "Este mes", next: "result" },
+            { emoji: "👀", label: "Solo mirando", detail: "Solo mirando", next: "result" }
+          ]
+        }
+      };
+
+      var screenEl = document.getElementById("screen");
+      var backBtn = document.getElementById("backBtn");
+      var progressFill = document.getElementById("progressFill");
+      var stepCount = document.getElementById("stepCount");
+
+      var trail = [];      // stack of step ids visited
+      var answers = {};      // need, details[]
+      var current = "intro"; // intro | step id | result
+
+      function totalSteps() {
+        // intro + longest path estimate for progress display
+        return 4;
+      }
+
+      function setProgress() {
+        var done, total = totalSteps();
+        if (current === "intro") done = 0;
+        else if (current === "result") done = total;
+        else done = trail.length + 1;
+        if (done > total) done = total;
+        progressFill.style.width = (done / total * 100) + "%";
+        stepCount.textContent = current === "intro" || current === "result" ? "" : (trail.length + 1) + " / " + total;
+        backBtn.classList.toggle("show", current !== "intro");
+      }
+
+      function renderIntro(dir) {
+        current = "intro";
+        screenEl.className = "screen" + (dir === "back" ? " enter-back" : dir ? " enter" : "");
+        screenEl.innerHTML =
+          '<div class="intro-emoji" aria-hidden="true">👋</div>' +
+          '<div class="intro-brand">Mathuen Customer</div>' +
+          "<h1>Hola, soy Mathuen</h1>" +
+          '<p class="intro-sub">Cuéntanos qué buscas y te atendemos enseguida por WhatsApp.</p>' +
+          '<button class="big-btn" id="startBtn" type="button">Empezar →</button>' +
+          '<a class="store-btn" href="' + STORE + '" target="_blank" rel="noopener">🛍️ Ver tienda y catálogos ↗</a>';
+        document.getElementById("startBtn").addEventListener("click", function () {
+          goTo("start");
+        });
+        setProgress();
+      }
+
+      function fmtDate(v) {
+        if (!v) return "";
+        var p = v.split("-");
+        return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : v;
+      }
+
+      function renderDates(id, step, dir) {
+        current = id;
+        screenEl.className = "screen" + (dir === "back" ? " enter-back" : " enter");
+        screenEl.innerHTML =
+          '<h2 class="question">' + step.question + "</h2>" +
+          '<div class="date-grid">' +
+          '<div class="date-field"><label for="dFrom">' + step.fromLabel + '</label>' +
+          '<input type="date" id="dFrom" /></div>' +
+          '<div class="date-field"><label for="dTo">' + step.toLabel + '</label>' +
+          '<input type="date" id="dTo" /></div></div>' +
+          '<div class="nights-line" id="nightsLine"></div>' +
+          (step.note ? '<div class="pay-note">' + step.note + "</div>" : "") +
+          (step.externalUrl ? '<a class="book-btn" href="' + step.externalUrl + '" target="_blank" rel="noopener">' + step.externalLabel + "</a>" : "") +
+          '<button class="big-btn continue-btn" id="continueBtn" type="button">Enviar mis fechas →</button>';
+        var dFrom = document.getElementById("dFrom");
+        var dTo = document.getElementById("dTo");
+        var line = document.getElementById("nightsLine");
+        function refresh() {
+          line.textContent = "";
+          if (dFrom.value && dTo.value) {
+            var n = Math.round((new Date(dTo.value) - new Date(dFrom.value)) / 86400000);
+            if (n > 0) line.textContent = "✨ " + n + " " + step.countWord;
+            else if (n <= 0) line.textContent = "⚠️ Revisa las fechas";
+          }
+        }
+        dFrom.addEventListener("change", refresh);
+        dTo.addEventListener("change", refresh);
+        document.getElementById("continueBtn").addEventListener("click", function () {
+          var detail;
+          if (dFrom.value && dTo.value) {
+            var n = Math.round((new Date(dTo.value) - new Date(dFrom.value)) / 86400000);
+            detail = step.detailPrefix + fmtDate(dFrom.value) + " → " + fmtDate(dTo.value) +
+              (n > 0 ? " (" + n + " " + step.countWord + ")" : "");
+          } else {
+            detail = step.detailPrefix + "fechas por confirmar";
+          }
+          if (!answers.details) answers.details = [];
+          answers.details.push(detail);
+          trail.push(id);
+          goTo(step.next);
+        });
+        setProgress();
+      }
+
+      function renderStep(id, dir) {
+        current = id;
+        var step = STEPS[id];
+        if (step.type === "dates") { renderDates(id, step, dir); return; }
+        screenEl.className = "screen" + (dir === "back" ? " enter-back" : " enter");
+        var html = '<h2 class="question">' + step.question + "</h2>";
+        html += '<div class="options' + (step.layout === "list" ? " single" : "") + '">';
+        step.options.forEach(function (opt, i) {
+          if (opt.url) {
+            html += '<a class="opt" href="' + opt.url + '" target="_blank" rel="noopener">' +
+              '<span class="emoji" aria-hidden="true">' + opt.emoji + "</span>" +
+              '<span class="label">' + opt.label + "</span>" +
+              '<span class="go">Ver catálogo ↗</span></a>';
+          } else {
+            html += '<button class="opt" type="button" data-i="' + i + '">' +
+              '<span class="emoji" aria-hidden="true">' + opt.emoji + "</span>" +
+              '<span class="label">' + opt.label + "</span>" +
+              (opt.price ? '<span class="price">' + opt.price + "</span>" : "") + "</button>";
+          }
+        });
+        html += "</div>";
+        if (step.sectionUrl) {
+          html += '<a class="section-btn" href="' + step.sectionUrl + '" target="_blank" rel="noopener">' + step.sectionLabel + "</a>";
+        }
+        if (id === "comprar_tipo") {
+          html += '<a class="section-btn" href="' + STORE + '" target="_blank" rel="noopener">🛍️ Ver todo el catálogo ↗</a>';
+        }
+        if (step.helpNext) {
+          html += '<button class="help-btn" id="helpBtn" type="button">' + (step.helpLabel || "Pedir ayuda →") + "</button>";
+        }
+        screenEl.innerHTML = html;
+        var btns = screenEl.querySelectorAll("button.opt");
+        btns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var opt = step.options[parseInt(btn.getAttribute("data-i"), 10)];
+            btn.classList.add("picked");
+            pick(id, opt);
+          });
+        });
+        var helpBtn = document.getElementById("helpBtn");
+        if (helpBtn) {
+          helpBtn.addEventListener("click", function () {
+            trail.push(id);
+            goTo(step.helpNext);
+          });
+        }
+        setProgress();
+      }
+
+      function pick(stepId, opt) {
+        if (opt.need) answers.need = opt.need;
+        if (opt.detail) {
+          if (!answers.details) answers.details = [];
+          answers.details.push(opt.detail);
+        }
+        trail.push(stepId);
+        setTimeout(function () { goTo(opt.next); }, 130);
+      }
+
+      function goTo(id) {
+        if (id === "result") renderResult();
+        else renderStep(id, "fwd");
+      }
+
+      function summaryText() {
+        var parts = [];
+        if (answers.need) parts.push(answers.need);
+        if (answers.details) parts = parts.concat(answers.details);
+        return parts.join(" · ");
+      }
+
+      function renderResult() {
+        current = "result";
+        screenEl.className = "screen enter";
+        var summary = summaryText();
+        var msg = "Hola Mathuen Customer 👋 Esto es lo que busco:\n" +
+          "✅ " + (answers.need || "") +
+          (answers.details && answers.details.length ? "\n📋 " + answers.details.join(" · ") : "") +
+          (answers.need === "Estadía en RD" ? "\n💳 Quiero pagar directo con Mathuen, sin Airbnb." : "") +
+          (answers.need === "Rentar un carro" ? "\n💳 Quiero pagar directo con Mathuen. Al confirmar mi pago, cierran mis fechas en Take App." : "");
+        var waUrl = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+        var destBtn = "";
+        var payNote = "";
+        if (answers.need === "Estadía en RD") {
+          payNote = '<div class="pay-note">💳 El pago es directo con Mathuen, sin cargos de Airbnb. Al confirmar, bloqueamos tus días.</div>';
+        } else if (answers.need === "Rentar un carro") {
+          payNote = '<div class="pay-note">💳 Pagas directo con Mathuen. Confirmamos tu vehículo contigo y, al confirmarse tu pago, cerramos tus fechas en Take App automáticamente para evitar duplicados.</div>';
+          destBtn = '<a class="book-btn" href="' + STORE + '/?categoria=rentas" target="_blank" rel="noopener">🚗 Ver carros en la tienda ↗</a>';
+        } else if (answers.need === "Comprar productos") {
+          destBtn = '<a class="book-btn" href="' + STORE + '" target="_blank" rel="noopener">🛍️ Ir a la tienda ↗</a>';
+        } else if (answers.need === "Enviar paquetes") {
+          destBtn = '<a class="book-btn" href="' + STORE + '/?categoria=mathuen-pack" target="_blank" rel="noopener">📦 Ver opciones de envío ↗</a>';
+        }
+        screenEl.innerHTML =
+          '<div class="result-emoji" aria-hidden="true">✅</div>' +
+          '<h2 class="result-title">¡Listo!</h2>' +
+          '<div class="summary-line">' + summary + "</div>" +
+          payNote +
+          destBtn +
+          '<a class="wa-btn" href="' + waUrl + '" target="_blank" rel="noopener" style="margin-top:12px">' +
+          '<span class="wa-ico" aria-hidden="true">💬</span> Enviar por WhatsApp</a>' +
+          '<button class="restart" id="restartBtn" type="button">↺ Empezar de nuevo</button>';
+        document.getElementById("restartBtn").addEventListener("click", function () {
+          trail = [];
+          answers = {};
+          renderIntro("back");
+        });
+        setProgress();
+      }
+
+      backBtn.addEventListener("click", function () {
+        if (current === "result") {
+          // go back to last question, dropping its answer
+          var last = trail.pop();
+          if (answers.details && answers.details.length) answers.details.pop();
+          if (last === "start") answers.need = null;
+          if (last) renderStep(last, "back"); else renderIntro("back");
+          return;
+        }
+        if (current !== "intro" && trail.length) {
+          var prev = trail.pop();
+          // Undo the answer the previous step contributed, then show it again.
+          if (prev === "start") { answers.need = null; }
+          else if (answers.details && answers.details.length) { answers.details.pop(); }
+          renderStep(prev, "back");
+        } else {
+          renderIntro("back");
+        }
+      });
+
+      renderIntro();
+    </script>
+  </body>
+</html>
